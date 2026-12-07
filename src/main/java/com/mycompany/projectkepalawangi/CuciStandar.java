@@ -22,4 +22,10 @@ public class CuciStandar extends LayananCuci implements CetakNota {
         System.out.println("Helm: " + jenisHelm + " | Parfum: " + aromaParfum);
         System.out.println("================================");
     }
+    
+    @Override
+    public String getInfoTeks() {
+    return String.format("[Cuci Standar] ID: %d | Pelanggan: %s | Helm: %s | Parfum: %s", 
+            getIdTransaksi(), getNamaPelanggan(), this.jenisHelm, this.aromaParfum);
+    }
 }

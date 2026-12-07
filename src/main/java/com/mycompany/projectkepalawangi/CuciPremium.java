@@ -27,4 +27,9 @@ public class CuciPremium extends LayananCuci implements CetakNota, BisaGaransi {
     public void berikanGaransi() {
         System.out.println("-> [Info Garansi] Layanan ini berhak mendapatkan garansi perawatan coating selama 7 hari!");
     }
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Cuci Premium] ID: %d | Pelanggan: %s | Coating: %s (%d Layer)", 
+            getIdTransaksi(), getNamaPelanggan(), this.jenisCoating, this.jumlahLayer);
+    }
 }

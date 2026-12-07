@@ -156,4 +156,44 @@ public class OutletKepalaWangi {
     public int getJumlahTransaksi() {
         return daftarTransaksi.size();
     }
+    
+    public String getNamaOutlet() {
+        return this.namaOutlet;
+    }
+
+    public int getJumlahPelanggan() {
+        return this.dataPelanggan.size();
+    }
+
+    public String getSemuaTransaksiTeks() {
+        if (daftarTransaksi.isEmpty()) {
+            return "Belum ada data transaksi yang tersimpan di outlet.";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarTransaksi.size(); i++) {
+            sb.append(i + 1).append(". ")
+              .append(daftarTransaksi.get(i).getInfoTeks())
+              .append("\n");
+        }
+        return sb.toString();
+    }
+
+    public String cariTransaksiLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaTransaksiTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (LayananCuci item : daftarTransaksi) {
+            if (item.getNamaPelanggan().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ")
+                  .append(item.getInfoTeks())
+                  .append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada transaksi yang cocok dengan nama: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
 }

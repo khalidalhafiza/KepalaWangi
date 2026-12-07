@@ -21,6 +21,10 @@ public abstract class LayananCuci implements Serializable {
     public String getNamaPelanggan() {
         return namaPelanggan;
     }
+    
+    public String getInfoTeks() {
+    return String.format("ID: %d | Pelanggan: %s", this.idTransaksi, this.namaPelanggan);
+    }
 
     public void tampilkanInformasi() {
         System.out.print("ID: " + idTransaksi + " | Pelanggan: " + namaPelanggan);

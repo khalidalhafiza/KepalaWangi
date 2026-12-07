@@ -24,4 +24,9 @@ public class CuciExpress extends LayananCuci implements CetakNota {
         System.out.println("Estimasi: " + estimasiMenit + " menit | VIP: " + statusVip);
         System.out.println("================================");
     }
+    @Override
+    public String getInfoTeks() {
+        return String.format("[Cuci Express] ID: %d | Pelanggan: %s | Estimasi: %d Menit | VIP: %s", 
+                getIdTransaksi(), getNamaPelanggan(), this.estimasiMenit, (this.prioritasVIP ? "Ya" : "Tidak"));
+    }
 }

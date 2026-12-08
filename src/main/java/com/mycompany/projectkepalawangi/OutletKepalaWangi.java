@@ -243,5 +243,6 @@ public class OutletKepalaWangi {
             return "Gagal membaca file log: " + e.getMessage();
         }
         return sb.toString();
+        
     }
 }

@@ -3,6 +3,8 @@ com\mycompany\projectkepalawangi\BisaGaransi.class
 com\mycompany\projectkepalawangi\DataTidakDitemukanException.class
 com\mycompany\projectkepalawangi\CuciStandar.class
 com\mycompany\projectkepalawangi\LayananCuci.class
+com\mycompany\projectkepalawangi\DashboardController.class
+com\mycompany\projectkepalawangi\DialogHelper.class
 com\mycompany\projectkepalawangi\ProjectKepalaWangi.class
 com\mycompany\projectkepalawangi\CetakNota.class
 com\mycompany\projectkepalawangi\RuangTunggu.class

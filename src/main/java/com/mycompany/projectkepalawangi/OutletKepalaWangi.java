@@ -196,4 +196,52 @@ public class OutletKepalaWangi {
         }
         return sb.toString();
     }
+    public void setNamaOutlet(String namaOutlet) {
+        this.namaOutlet = namaOutlet;
+    }
+
+    public boolean isIdPelangganTerdaftar(String id) {
+        return dataPelanggan.containsKey(id);
+    }
+
+    public ArrayList<LayananCuci> getDaftarTransaksi() {
+        return this.daftarTransaksi;
+    }
+
+    public ArrayList<Pelanggan> getDaftarPelanggan() {
+        return new ArrayList<>(this.dataPelanggan.values());
+    }
+
+    public void hapusTransaksi(int index) {
+        if (index < 0 || index >= daftarTransaksi.size()) {
+            throw new IndexOutOfBoundsException("Indeks transaksi tidak valid.");
+        }
+        daftarTransaksi.remove(index);
+    }
+
+    public LayananCuci cariTransaksiObjek(String nama) throws DataTidakDitemukanException {
+        for (LayananCuci item : daftarTransaksi) {
+            if (item.getNamaPelanggan().equalsIgnoreCase(nama.trim())) {
+                return item;
+            }
+        }
+        throw new DataTidakDitemukanException(
+                "Transaksi atas nama '" + nama + "' tidak ditemukan dalam sistem.");
+    }
+
+    public String bacaLogTransaksiTeks() {
+        File fileLog = new File("log_transaksi.txt");
+        if (!fileLog.exists()) {
+            return "Belum ada catatan transaksi pada log_transaksi.txt.";
+        }
+        StringBuilder sb = new StringBuilder();
+        try (Scanner mesinBaca = new Scanner(fileLog)) {
+            while (mesinBaca.hasNextLine()) {
+                sb.append(mesinBaca.nextLine()).append("\n");
+            }
+        } catch (FileNotFoundException e) {
+            return "Gagal membaca file log: " + e.getMessage();
+        }
+        return sb.toString();
+    }
 }

@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="980" prefHeight="680"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.projectkepalawangi.DashboardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="tgJenisLayanan"/>
+    </fx:define>
+
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #1f3a5f;">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label fx:id="lblJudulOutlet" text="KEPALA WANGI OUTLET"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPetugasAktif" text="Kasir: -"
+                   style="-fx-text-fill: #e2e8f0; -fx-font-size: 13px;"/>
+            <Button fx:id="btnUbahNamaOutlet" text="Ubah Nama Outlet"
+                    onAction="#handleUbahNamaOutlet"
+                    style="-fx-background-color: #0284c7; -fx-text-fill: white;"/>
+            <Button fx:id="btnSimpanData" text="Simpan (.dat)"
+                    onAction="#handleSimpanData"
+                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnLogout" text="Logout"
+                    onAction="#handleLogout"
+                    style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+
+            <!-- TAB 1: MANAJEMEN TRANSAKSI CUCI -->
+            <Tab text="Manajemen Transaksi">
+                <HBox spacing="18">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <!-- Kolom Kiri: Form Input Transaksi -->
+                    <ScrollPane fitToWidth="true" prefWidth="440" style="-fx-background-color: transparent;">
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="5" right="10" bottom="5" left="5"/>
+                            </padding>
+                            <Label text="Form Tambah Transaksi Cuci (FXML)"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="Layanan:"/>
+                                <RadioButton fx:id="rbStandar" text="Standar" selected="true"
+                                             toggleGroup="$tgJenisLayanan" onAction="#handlePilihJenis"/>
+                                <RadioButton fx:id="rbPremium" text="Premium"
+                                             toggleGroup="$tgJenisLayanan" onAction="#handlePilihJenis"/>
+                                <RadioButton fx:id="rbExpress" text="Express"
+                                             toggleGroup="$tgJenisLayanan" onAction="#handlePilihJenis"/>
+                            </HBox>
+
+                            <GridPane hgap="10" vgap="4">
+                                <Label text="ID Transaksi:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <TextField fx:id="tfIdTransaksi" promptText="Angka bulat, misal: 104"
+                                           prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label fx:id="lblErrorId" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <Label text="Nama Pelanggan:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="tfNamaPelanggan" promptText="Minimal 3 karakter..."
+                                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <Label fx:id="lblErrorNama" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <Label text="Kategori:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <ComboBox fx:id="cbKategori" promptText="Pilih Kategori"
+                                          prefWidth="240" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                <Label fx:id="lblErrorKategori" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                                <Label text="Tanggal Masuk:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                                <DatePicker fx:id="dpTanggalMasuk" prefWidth="240"
+                                            GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                                <Label fx:id="lblErrorTanggal" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+                                <Label fx:id="lblKhusus1" text="Jenis Helm:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                                <TextField fx:id="tfKhusus1" promptText="Full Face / Half Face"
+                                           onKeyPressed="#handleKeyFormTransaksi"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                                <Label fx:id="lblErrorKhusus1" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+
+                                <Label fx:id="lblKhusus2" text="Aroma Parfum:"
+                                       GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+                                <TextField fx:id="tfKhusus2" promptText="Vanilla / Kopi / Lemon"
+                                           onKeyPressed="#handleKeyFormTransaksi"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+                                <Label fx:id="lblErrorKhusus2" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+                            </GridPane>
+
+                            <Label text="Catatan Tambahan (Opsional):"/>
+                            <TextArea fx:id="taCatatan" promptText="Catatan kondisi helm atau permintaan khusus..."
+                                      prefRowCount="3" wrapText="true"/>
+
+                            <CheckBox fx:id="chkTersedia" text="Layanan aktif / siap diproses" selected="true"/>
+
+                            <HBox spacing="10">
+                                <Button fx:id="btnTambahTransaksi" text="Tambah Transaksi"
+                                        onAction="#handleAksiTransaksi"
+                                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <Button fx:id="btnResetTransaksi" text="Reset Form"
+                                        onAction="#handleAksiTransaksi"
+                                        style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b;"/>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Daftar Transaksi (Klik Ganda Detail | Klik Kanan Koordinat)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfCariTransaksi" promptText="Live Search berdasarkan nama pelanggan..."
+                                       onKeyReleased="#handleLiveSearch" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="btnCariExact" text="Cari Nama (Dialog)"
+                                    onAction="#handleCariExact"/>
+                        </HBox>
+
+                        <ListView fx:id="lvTransaksi" onMouseClicked="#handleKlikDaftarTransaksi"
+                                  VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="10">
+                            <Button fx:id="btnPilihPrioritas" text="Set Prioritas (ChoiceDialog)"
+                                    onAction="#handlePilihPrioritas"
+                                    style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnHapusTransaksi" text="Hapus Terpilih (Konfirmasi)"
+                                    onAction="#handleHapusTransaksi"
+                                    style="-fx-background-color: #dc2626; -fx-text-fill: white;"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <Tab text="Manajemen Pelanggan">
+                <HBox spacing="20">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <VBox spacing="8" prefWidth="390">
+                        <Label text="Registrasi Pelanggan Baru (Validasi Regex &amp; Unik)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+                        <Label text="ID Pelanggan (Format: P + 3 Digit Angka, cth: P003):"/>
+                        <TextField fx:id="tfIdPelanggan" promptText="Contoh: P003"/>
+                        <Label fx:id="lblErrorIdPelanggan" text=""
+                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <Label text="Nama Lengkap (Min. 3 Karakter):"/>
+                        <TextField fx:id="tfNamaAnggota" promptText="Contoh: Rina Sari"/>
+                        <Label fx:id="lblErrorNamaAnggota" text=""
+                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <Label text="Email Aktif (Format Regex):"/>
+                        <TextField fx:id="tfEmail" promptText="nama@email.com"/>
+                        <Label fx:id="lblErrorEmail" text=""
+                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <CheckBox fx:id="chkSetujuAturan" text="Pelanggan menyetujui ketentuan cuci helm"/>
+                        <Label fx:id="lblErrorSetuju" text=""
+                               style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                        <HBox spacing="10">
+                            <Button fx:id="btnDaftarPelanggan" text="Daftar Pelanggan"
+                                    onAction="#handleAksiPelanggan"
+                                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnResetPelanggan" text="Reset"
+                                    onAction="#handleAksiPelanggan"/>
+                        </HBox>
+                    </VBox>
+
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Daftar Pelanggan Terdaftar (HashMap)"
+                               style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+                        <ListView fx:id="lvPelanggan" VBox.vgrow="ALWAYS"/>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <Tab text="Proses &amp; Log">
+                <VBox spacing="12">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <Label text="Proses Transaksi Asosiasi Pelanggan &amp; Layanan Cuci"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+
+                    <GridPane hgap="10" vgap="10">
+                        <Label text="ID Pelanggan Terdaftar:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                        <TextField fx:id="tfIdPinjam" promptText="Masukkan ID pelanggan (cth: P001)..."
+                                   prefWidth="260" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                        <Label text="Pilih Transaksi:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                        <ComboBox fx:id="cbPilihTransaksi" promptText="Pilih transaksi cuci..."
+                                  prefWidth="340" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                        <Label text="Tanggal Proses:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                        <DatePicker fx:id="dpTanggalProses" prefWidth="200"
+                                    GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                        <Button fx:id="btnProsesTransaksi" text="Proses Transaksi"
+                                onAction="#handleProsesTransaksi"
+                                style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"
+                                GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                    </GridPane>
+
+                    <Separator/>
+
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <Label text="Riwayat Log Transaksi (log_transaksi.txt)"
+                               style="-fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+                        <Button fx:id="btnMuatLog" text="Muat Ulang Log" onAction="#handleMuatLog"/>
+                    </HBox>
+
+                    <TextArea fx:id="taLogTransaksi" editable="false" VBox.vgrow="ALWAYS"
+                              style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="8" right="15" bottom="8" left="15"/>
+            </padding>
+            <Label fx:id="lblStatusBar" text="Siap digunakan."
+                   style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatistik" text="Transaksi: 0 | Pelanggan: 0"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

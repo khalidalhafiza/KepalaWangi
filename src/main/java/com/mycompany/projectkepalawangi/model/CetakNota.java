@@ -1,4 +1,4 @@
-package com.mycompany.projectkepalawangi;
+package com.mycompany.projectkepalawangi.model;
 
 public interface CetakNota {
     void cetakNotaTransaksi();

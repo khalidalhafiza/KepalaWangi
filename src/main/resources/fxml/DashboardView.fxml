@@ -7,7 +7,7 @@
 <BorderPane prefWidth="980" prefHeight="680"
             xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.mycompany.projectkepalawangi.DashboardController">
+            fx:controller="com.mycompany.projectkepalawangi.controller.DashboardController">
 
     <fx:define>
         <ToggleGroup fx:id="tgJenisLayanan"/>
@@ -38,14 +38,12 @@
     <center>
         <TabPane tabClosingPolicy="UNAVAILABLE">
 
-            <!-- TAB 1: MANAJEMEN TRANSAKSI CUCI -->
             <Tab text="Manajemen Transaksi">
                 <HBox spacing="18">
                     <padding>
                         <Insets top="15" right="15" bottom="15" left="15"/>
                     </padding>
 
-                    <!-- Kolom Kiri: Form Input Transaksi -->
                     <ScrollPane fitToWidth="true" prefWidth="440" style="-fx-background-color: transparent;">
                         <VBox spacing="8">
                             <padding>
@@ -143,7 +141,7 @@
                                   VBox.vgrow="ALWAYS"/>
 
                         <HBox spacing="10">
-                            <Button fx:id="btnPilihPrioritas" text="Set Prioritas (ChoiceDialog)"
+                            <Button fx:id="btnPilihPrioritas" text="Set Kategori (ChoiceDialog)"
                                     onAction="#handlePilihPrioritas"
                                     style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-weight: bold;"/>
                             <Button fx:id="btnHapusTransaksi" text="Hapus Terpilih (Konfirmasi)"
@@ -250,7 +248,7 @@
             <padding>
                 <Insets top="8" right="15" bottom="8" left="15"/>
             </padding>
-            <Label fx:id="lblStatusBar" text="Siap digunakan."
+            <Label fx:id="lblStatusBar" text="Siap digunakan. Tekan Ctrl+S kapan saja untuk menyimpan data."
                    style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
             <Region HBox.hgrow="ALWAYS"/>
             <Label fx:id="lblStatistik" text="Transaksi: 0 | Pelanggan: 0"

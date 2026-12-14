@@ -1,4 +1,4 @@
-package com.mycompany.projectkepalawangi;
+package com.mycompany.projectkepalawangi.view;
 
 import java.util.List;
 import java.util.Optional;

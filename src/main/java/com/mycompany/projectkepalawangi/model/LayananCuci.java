@@ -1,21 +1,32 @@
-package com.mycompany.projectkepalawangi;
+package com.mycompany.projectkepalawangi.model;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
 public abstract class LayananCuci implements Serializable {
     private static final long serialVersionUID = 1L;
-    private int idTransaksi;
-    private String namaPelanggan;
 
-    private String kategori = "Reguler";
-    private LocalDate tanggalMasuk;
-    private String catatan = "-";
-    private boolean tersedia = true;
+    public static final int ID_MINIMAL = 1;
+    public static final int NAMA_MINIMAL_KARAKTER = 3;
+
+    protected int idTransaksi;
+    protected String namaPelanggan;
+    protected String kategori = "Reguler";
+    protected LocalDate tanggalMasuk;
+    protected String catatan = "-";
+    protected boolean tersedia = true;
 
     public LayananCuci(int idTransaksi, String namaPelanggan) {
+        if (idTransaksi < ID_MINIMAL) {
+            throw new IllegalArgumentException("ID transaksi harus lebih besar atau sama dengan " + ID_MINIMAL + ".");
+        }
+        if (namaPelanggan == null || namaPelanggan.trim().length() < NAMA_MINIMAL_KARAKTER) {
+            throw new IllegalArgumentException(
+                    "Nama pelanggan minimal terdiri dari " + NAMA_MINIMAL_KARAKTER + " karakter."
+            );
+        }
         this.idTransaksi = idTransaksi;
-        this.namaPelanggan = namaPelanggan;
+        this.namaPelanggan = namaPelanggan.trim();
     }
 
     public abstract void prosesCuci();
@@ -29,11 +40,14 @@ public abstract class LayananCuci implements Serializable {
     }
 
     public String getKategori() {
-        return (kategori == null) ? "Reguler" : kategori;
+        return (kategori == null || kategori.isBlank()) ? "Reguler" : kategori;
     }
 
     public void setKategori(String kategori) {
-        this.kategori = kategori;
+        if (kategori == null || kategori.isBlank()) {
+            throw new IllegalArgumentException("Kategori layanan tidak boleh kosong.");
+        }
+        this.kategori = kategori.trim();
     }
 
     public LocalDate getTanggalMasuk() {
@@ -49,7 +63,7 @@ public abstract class LayananCuci implements Serializable {
     }
 
     public void setCatatan(String catatan) {
-        this.catatan = catatan;
+        this.catatan = (catatan == null) ? "-" : catatan.trim();
     }
 
     public boolean isTersedia() {
@@ -58,10 +72,6 @@ public abstract class LayananCuci implements Serializable {
 
     public void setTersedia(boolean tersedia) {
         this.tersedia = tersedia;
-    }
-
-    public void tampilkanInformasi() {
-        System.out.print("ID: " + idTransaksi + " | Pelanggan: " + namaPelanggan);
     }
 
     public String getInfoTeks() {

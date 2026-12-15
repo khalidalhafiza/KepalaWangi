@@ -49,7 +49,7 @@
                             <padding>
                                 <Insets top="5" right="10" bottom="5" left="5"/>
                             </padding>
-                            <Label text="Form Tambah Transaksi Cuci (FXML)"
+                            <Label text="Form Tambah Transaksi Cuci"
                                    style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
 
                             <HBox spacing="10" alignment="CENTER_LEFT">
@@ -159,7 +159,7 @@
                     </padding>
 
                     <VBox spacing="8" prefWidth="390">
-                        <Label text="Registrasi Pelanggan Baru (Validasi Regex &amp; Unik)"
+                        <Label text="Registrasi Pelanggan Baru"
                                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
 
                         <Label text="ID Pelanggan (Format: P + 3 Digit Angka, cth: P003):"/>
@@ -172,7 +172,7 @@
                         <Label fx:id="lblErrorNamaAnggota" text=""
                                style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
 
-                        <Label text="Email Aktif (Format Regex):"/>
+                        <Label text="Email Aktif :"/>
                         <TextField fx:id="tfEmail" promptText="nama@email.com"/>
                         <Label fx:id="lblErrorEmail" text=""
                                style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
@@ -191,7 +191,7 @@
                     </VBox>
 
                     <VBox spacing="10" HBox.hgrow="ALWAYS">
-                        <Label text="Daftar Pelanggan Terdaftar (HashMap)"
+                        <Label text="Daftar Pelanggan Terdaftar"
                                style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1f3a5f;"/>
                         <ListView fx:id="lvPelanggan" VBox.vgrow="ALWAYS"/>
                     </VBox>
